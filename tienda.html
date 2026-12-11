@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiendas 24/7 — Módulo Tienda</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/jpeg" href="Img/Logo.jpeg">
+</head>
+<body>
+
+  <main class="app-wrapper">
+
+    <!-- ACCESO TIENDA -->
+    <section id="screen-tienda-auth" class="screen active">
+      <div class="top-bar d-flex align-items-center justify-content-between mb-4">
+        <button class="btn-icon-circle" onclick="window.location.href='index.html'" aria-label="Volver">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <div class="text-center">
+          <h2 class="h6 fw-bold mb-0">Portal Tienda</h2>
+          <span class="xsmall text-muted-custom">Acceso para negocios 24/7</span>
+        </div>
+        <button class="btn-icon-circle" onclick="toggleTheme()" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars-fill theme-icon"></i>
+        </button>
+      </div>
+
+      <div class="auth-container mx-auto">
+        <div class="segmented-control mb-3">
+          <button type="button" class="seg-btn active">Iniciar Sesión</button>
+          <button type="button" class="seg-btn" onclick="navigateTo('screen-tienda-register')">Registrar Negocio</button>
+        </div>
+
+        <div class="partner-security-note mb-3">
+          <i class="bi bi-shield-lock-fill text-green me-2"></i>
+          <span>Acceso exclusivo para comercios con <strong>RUC activo en SUNAT</strong>.</span>
+        </div>
+
+        <form onsubmit="handleTiendaLogin(event)">
+          <div class="mb-3">
+            <label for="tienda-ruc-login" class="form-label small fw-semibold">RUC o Correo Comercial</label>
+            <div class="input-group-custom">
+              <i class="bi bi-building"></i>
+              <input type="text" id="tienda-ruc-login" class="form-control-custom" value="20601234567" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="tienda-pass-login" class="form-label small fw-semibold">Contraseña</label>
+            <div class="input-group-custom">
+              <i class="bi bi-lock"></i>
+              <input type="password" id="tienda-pass-login" class="form-control-custom" value="12345678" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-coral w-100 mb-3">Ingresar a mi Panel</button>
+        </form>
+
+        <p class="text-center xsmall text-muted-custom mb-3">
+          ¿Nuevo negocio?
+          <a href="#" class="text-coral fw-semibold text-decoration-none" onclick="event.preventDefault(); navigateTo('screen-tienda-register')">
+            Registra y verifica tu tienda aquí
+          </a>
+        </p>
+
+        <div class="d-flex flex-column gap-2 pt-2 border-top-custom">
+          <div class="partner-feature-row">
+            <span class="mini-icon-box bg-green-soft text-green"><i class="bi bi-power"></i></span>
+            <div class="xsmall">
+              <strong>Estado en el Mapa Nocturno</strong>
+              <div class="text-muted-custom">Enciende o apaga tu visibilidad en 1 toque</div>
+            </div>
+          </div>
+          <div class="partner-feature-row">
+            <span class="mini-icon-box bg-coral-soft text-coral"><i class="bi bi-chat-dots"></i></span>
+            <div class="xsmall">
+              <strong>Bandeja de Chats y Reservas</strong>
+              <div class="text-muted-custom">Confirma stock y pedidos separados por 20 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRO DE TIENDA SUNAT / RENIEC -->
+    <section id="screen-tienda-register" class="screen">
+      <div class="top-bar d-flex align-items-center justify-content-between mb-4">
+        <button class="btn-icon-circle" onclick="navigateTo('screen-tienda-auth')" aria-label="Volver">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <div class="text-center">
+          <h2 class="h6 fw-bold mb-0">Registro de Tienda</h2>
+          <span class="xsmall text-green fw-semibold"><i class="bi bi-patch-check-fill me-1"></i>Verificación SUNAT / RENIEC</span>
+        </div>
+        <button class="btn-icon-circle" onclick="toggleTheme()" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars-fill theme-icon"></i>
+        </button>
+      </div>
+
+      <form class="partner-form-card mx-auto" onsubmit="handleTiendaRegister(event)">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <h3 class="section-label mb-3">1. Datos del Titular y Negocio</h3>
+
+            <div class="mb-3">
+              <label for="reg-owner" class="form-label xsmall fw-semibold">Nombre del Dueño / Titular</label>
+              <div class="input-group-custom">
+                <i class="bi bi-person-check text-green"></i>
+                <input type="text" id="reg-owner" class="form-control-custom" value="Carlos Alberto Mendoza Paredes" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <label for="reg-dni" class="form-label xsmall fw-semibold mb-0">DNI del Titular</label>
+                <span class="xsmall text-green fw-semibold">RENIEC ✓</span>
+              </div>
+              <div class="input-group-custom">
+                <i class="bi bi-person-vcard"></i>
+                <input type="text" id="reg-dni" class="form-control-custom" value="10482910" maxlength="8" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <label for="reg-ruc" class="form-label xsmall fw-semibold mb-0">RUC del Negocio (11 dígitos)</label>
+                <span class="xsmall text-green fw-semibold">SUNAT: Habido ✓</span>
+              </div>
+              <div class="input-group-custom">
+                <i class="bi bi-building-check"></i>
+                <input type="text" id="reg-ruc" class="form-control-custom" value="20601234567" maxlength="11" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="reg-store-name" class="form-label xsmall fw-semibold">Nombre Comercial</label>
+              <div class="input-group-custom">
+                <i class="bi bi-shop"></i>
+                <input type="text" id="reg-store-name" class="form-control-custom" value="Minimarket El Sol" required>
+              </div>
+            </div>
+
+            <div class="mb-2">
+              <label class="form-label xsmall fw-semibold">Categoría Nocturna</label>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="filter-chip active" onclick="selectTiendaCategory(this)">Minimarket</button>
+                <button type="button" class="filter-chip" onclick="selectTiendaCategory(this)">Farmacia</button>
+                <button type="button" class="filter-chip" onclick="selectTiendaCategory(this)">Comida 24H</button>
+                <button type="button" class="filter-chip" onclick="selectTiendaCategory(this)">Grifo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <h3 class="section-label mb-3">2. Ubicación y Atención Nocturna</h3>
+
+            <div class="mini-map-calibrator mb-3">
+              <div class="mini-pin-badge">
+                <i class="bi bi-geo-alt-fill text-coral me-1"></i>
+                <span id="calibrator-store-label">Minimarket El Sol</span>
+              </div>
+              <span class="xsmall text-white-75 mt-2">Pin calibrado en puerta de atención (Precisión: 2 m)</span>
+            </div>
+
+            <div class="mb-3">
+              <label for="reg-address" class="form-label xsmall fw-semibold">Dirección Comercial</label>
+              <div class="input-group-custom">
+                <i class="bi bi-geo-alt text-coral"></i>
+                <input type="text" id="reg-address" class="form-control-custom" value="Av. Las Palmeras 482, Los Olivos, Lima" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="reg-phone" class="form-label xsmall fw-semibold">WhatsApp / Teléfono de Pedidos</label>
+              <div class="input-group-custom">
+                <i class="bi bi-whatsapp text-green"></i>
+                <input type="text" id="reg-phone" class="form-control-custom" value="+51 987 654 321" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="reg-ref" class="form-label xsmall fw-semibold">Referencia de Atención Nocturna</label>
+              <textarea id="reg-ref" rows="2" class="textarea-custom" required>Frente al parque Los Rosales, reja blanca con timbre iluminado.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-coral w-100 mt-3">
+          Completar Registro Verificado <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- CONFIRMACIÓN DE REGISTRO -->
+    <section id="screen-tienda-verified" class="screen">
+      <div class="auth-container mx-auto text-center">
+        <div class="verified-icon-circle mx-auto mb-3">
+          <i class="bi bi-patch-check-fill"></i>
+        </div>
+        <span class="status-pill-green mb-3">¡Registro verificado con éxito!</span>
+
+        <h2 class="h4 fw-bold mb-1">¡Bienvenido, <span id="verified-owner-name">Carlos</span>!</h2>
+        <p class="small text-muted-custom mb-4">
+          Tu negocio <strong id="verified-store-name">Minimarket El Sol</strong> ya está validado ante SUNAT y listo para aparecer en el mapa nocturno.
+        </p>
+
+        <div class="verified-summary text-start mb-4">
+          <div class="summary-row">
+            <span class="xsmall text-muted-custom">Identificación fiscal</span>
+            <strong class="xsmall" id="verified-ruc">RUC 20601234567 • Habido</strong>
+          </div>
+          <div class="summary-row">
+            <span class="xsmall text-muted-custom">Dirección de despacho</span>
+            <strong class="xsmall" id="verified-address">Av. Las Palmeras 482, Los Olivos</strong>
+          </div>
+          <div class="summary-row">
+            <span class="xsmall text-muted-custom">Modalidad nocturna</span>
+            <strong class="xsmall">Ventanilla iluminada con timbre</strong>
+          </div>
+          <div class="summary-row border-0 pb-0">
+            <span class="xsmall text-muted-custom">Medios habilitados</span>
+            <div class="d-flex gap-1">
+              <span class="mini-tag">Yape</span>
+              <span class="mini-tag">Plin</span>
+              <span class="mini-tag">Efectivo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ia-banner text-start mb-4">
+          <div class="d-flex align-items-center gap-3">
+            <div class="ia-icon-sm"><i class="bi bi-moon-stars-fill"></i></div>
+            <div class="xsmall text-white-75">
+              <strong class="text-white d-block">Consejo nocturno</strong>
+              Mantén tu interruptor en "Abierto" durante tu turno para aparecer primero en el mapa.
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-coral w-100" onclick="navigateTo('screen-tienda-dashboard')">
+          Ir a mi Panel de Control <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANEL DE CONTROL DE LA TIENDA -->
+    <section id="screen-tienda-dashboard" class="screen screen-with-nav">
+      <header class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <div class="d-flex align-items-center gap-2">
+            <h2 class="h5 fw-bold mb-0" id="dash-store-name">Minimarket El Sol</h2>
+            <span class="cat-pill pill-green"><i class="bi bi-patch-check-fill me-1"></i>SUNAT</span>
+          </div>
+          <p class="xsmall text-muted-custom mb-0">Panel Dueño de Tienda • Los Olivos</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-theme-toggle btn-sm-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+            <i class="bi bi-moon-stars-fill theme-icon"></i>
+            <span class="theme-label d-none d-sm-inline">Noche</span>
+          </button>
+          <button class="avatar-badge" onclick="window.location.href='index.html'" title="Cambiar perfil">CM</button>
+        </div>
+      </header>
+
+      <div id="tienda-status-card" class="partner-live-card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="xsmall fw-bold text-uppercase text-muted-custom">Disponibilidad en vivo</span>
+          <span id="tienda-status-badge" class="status-pill-green">
+            <span class="dot-green"></span> Abierto ahora
+          </span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center my-3">
+          <div>
+            <h3 class="h5 fw-bold mb-0" id="tienda-status-title">¡Atendiendo!</h3>
+            <span class="xsmall text-muted-custom" id="tienda-status-desc">Tu local es visible en el mapa nocturno</span>
+          </div>
+          <label class="switch-toggle" aria-label="Activar o desactivar visibilidad nocturna">
+            <input type="checkbox" id="visibility-switch" checked onchange="toggleStoreVisibility()">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6">
+            <button type="button" class="btn-outline-custom w-100 xsmall" onclick="setQuickStoreStatus('closing')">
+              <i class="bi bi-clock me-1"></i>Cierra en 30 min
+            </button>
+          </div>
+          <div class="col-6">
+            <button type="button" class="btn-outline-custom w-100 xsmall" onclick="setQuickStoreStatus('closed')">
+              <i class="bi bi-lock me-1"></i>Cerrado por hoy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6">
+          <div class="metric-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="mini-icon-box bg-coral-soft text-coral"><i class="bi bi-eye"></i></span>
+              <span class="cat-pill pill-green">+24%</span>
+            </div>
+            <div class="h4 fw-bold mb-0">148</div>
+            <div class="xsmall text-muted-custom">Visitas hoy en mapa</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="metric-card" style="cursor:pointer;" onclick="window.location.href='chat.html'">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="mini-icon-box bg-yellow-soft text-yellow"><i class="bi bi-chat-dots"></i></span>
+              <span class="cat-pill tag-coral">2 sin leer</span>
+            </div>
+            <div class="h4 fw-bold mb-0">6</div>
+            <div class="xsmall text-muted-custom">Chats activos ahora</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="section-label mb-3">Gestión rápida de tienda</h3>
+      <div class="d-flex flex-column gap-2">
+        <button type="button" class="action-row-card" onclick="window.location.href='chat.html'">
+          <div class="d-flex align-items-center gap-3">
+            <span class="mini-icon-box bg-yellow-soft text-yellow"><i class="bi bi-inbox"></i></span>
+            <div class="text-start">
+              <div class="small fw-bold">Bandeja de mensajes y reservas</div>
+              <div class="xsmall text-muted-custom">3 consultas nocturnas activas</div>
+            </div>
+          </div>
+          <i class="bi bi-chevron-right text-muted-custom"></i>
+        </button>
+
+        <button type="button" class="action-row-card" onclick="toggleSecurityMode()">
+          <div class="d-flex align-items-center gap-3">
+            <span class="mini-icon-box bg-green-soft text-green"><i class="bi bi-shield-check"></i></span>
+            <div class="text-start">
+              <div class="small fw-bold">Modalidad de seguridad</div>
+              <div class="xsmall text-green" id="security-mode-label">• Ventanilla iluminada activa</div>
+            </div>
+          </div>
+          <span class="mini-tag">Cambiar</span>
+        </button>
+
+        <button type="button" class="action-row-card" onclick="navigateTo('screen-tienda-register')">
+          <div class="d-flex align-items-center gap-3">
+            <span class="mini-icon-box bg-coral-soft text-coral"><i class="bi bi-shop-window"></i></span>
+            <div class="text-start">
+              <div class="small fw-bold">Editar datos y ubicación</div>
+              <div class="xsmall text-muted-custom">RUC verificado • Horario y referencias</div>
+            </div>
+          </div>
+          <i class="bi bi-chevron-right text-muted-custom"></i>
+        </button>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Navegación tienda">
+        <button class="nav-item active" onclick="navigateTo('screen-tienda-dashboard')">
+          <i class="bi bi-shop"></i><span>Inicio</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='chat.html'">
+          <i class="bi bi-chat-dots"></i><span>Chats</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('screen-tienda-register')">
+          <i class="bi bi-sliders"></i><span>Mi Tienda</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='index.html'">
+          <i class="bi bi-box-arrow-left"></i><span>Salir</span>
+        </button>
+      </nav>
+    </section>
+
+  </main>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

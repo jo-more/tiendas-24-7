@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiendas 24/7 — Cliente</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/jpeg" href="Img/Logo.jpeg">
+</head>
+<body>
+
+  <main class="app-wrapper">
+
+    <!-- MENÚ PRINCIPAL DEL CLIENTE -->
+    <section id="screen-home" class="screen active screen-with-nav">
+      <header class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="h5 fw-bold mb-0">
+            ¡Buenas noches, <span id="user-greeting">Josué</span>!
+            <span class="dot-green ms-1"></span>
+          </h2>
+          <p class="xsmall text-muted-custom mb-0">
+            <i class="bi bi-geo-alt-fill text-coral me-1"></i>Miraflores, Lima • <span>02:15 AM</span>
+          </p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-theme-toggle btn-sm-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+            <i class="bi bi-moon-stars-fill theme-icon"></i>
+            <span class="theme-label d-none d-sm-inline">Noche</span>
+          </button>
+          <button class="avatar-badge" onclick="window.location.href='index.html'" title="Cambiar perfil">
+            <span id="user-initials">JM</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="hero-status-card mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="badge-live"><span class="dot-coral"></span> TIEMPO REAL</span>
+          <span id="guest-pill" class="badge-guest d-none">Modo Invitado</span>
+        </div>
+        <h3 class="h5 fw-bold text-white mb-1">5 locales abiertos a menos de 500 m</h3>
+        <p class="small text-white-75 mb-3">
+          Farmacias con ventanilla nocturna y minimarkets con horario verificado.
+        </p>
+        <button class="btn-coral w-100 w-md-auto px-4" onclick="openMapWithFilter('all')">
+          <i class="bi bi-compass me-2"></i>Abrir Mapa en Vivo
+        </button>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="section-label mb-0">Categorías de madrugada</h3>
+        <a href="#" class="xsmall fw-semibold text-coral text-decoration-none" onclick="event.preventDefault(); openMapWithFilter('all')">Ver todos</a>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="category-card" onclick="openMapWithFilter('farmacia')">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="cat-icon bg-coral-soft text-coral"><i class="bi bi-plus-lg"></i></div>
+              <span class="cat-pill pill-green">2 abiertas</span>
+            </div>
+            <h4 class="small fw-bold mb-1">Farmacias</h4>
+            <p class="xsmall text-muted-custom mb-0">Turnos y urgencias</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="category-card" onclick="openMapWithFilter('minimarket')">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="cat-icon bg-yellow-soft text-yellow"><i class="bi bi-cart3"></i></div>
+              <span class="cat-pill pill-green">3 abiertos</span>
+            </div>
+            <h4 class="small fw-bold mb-1">Minimarkets</h4>
+            <p class="xsmall text-muted-custom mb-0">Bebidas y snacks</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="category-card" onclick="openMapWithFilter('comida')">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="cat-icon bg-coral-soft text-coral"><i class="bi bi-cup-hot"></i></div>
+              <span class="cat-pill pill-green">1 abierto</span>
+            </div>
+            <h4 class="small fw-bold mb-1">Comida 24H</h4>
+            <p class="xsmall text-muted-custom mb-0">Sánguches y café</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="category-card" onclick="openMapWithFilter('auxilio')">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="cat-icon bg-blue-soft text-blue"><i class="bi bi-wrench"></i></div>
+              <span class="cat-pill">Guardia</span>
+            </div>
+            <h4 class="small fw-bold mb-1">Auxilio y Grifos</h4>
+            <p class="xsmall text-muted-custom mb-0">Cerrajería y grifos</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ia-banner" onclick="navigateTo('screen-ia')">
+        <div class="d-flex align-items-center gap-3">
+          <div class="ia-icon-box"><i class="bi bi-stars"></i></div>
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="small fw-bold text-white">Nocturna IA</span>
+              <span class="badge-ia">Búsqueda rápida</span>
+            </div>
+            <p class="xsmall text-white-75 mb-0">
+              Pregunta por varios productos a la vez y ubica qué local los tiene en stock.
+            </p>
+          </div>
+          <i class="bi bi-chevron-right text-yellow"></i>
+        </div>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Navegación cliente">
+        <button class="nav-item active" onclick="navigateTo('screen-home')">
+          <i class="bi bi-house-door-fill"></i><span>Inicio</span>
+        </button>
+        <button class="nav-item" onclick="openMapWithFilter('all')">
+          <i class="bi bi-map"></i><span>Mapa</span>
+        </button>
+        <button class="nav-item nav-item-ia" onclick="navigateTo('screen-ia')">
+          <div class="nav-ia-circle"><i class="bi bi-stars"></i></div><span>IA</span>
+        </button>
+        <button class="nav-item" onclick="goToChatPage('Minimarket El Sol 24H', 'A 500 m • Ventanilla nocturna', 'cliente.html')">
+          <i class="bi bi-chat-dots"></i><span>Chats</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='index.html'">
+          <i class="bi bi-person"></i><span>Perfil</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- MAPA EN VIVO -->
+    <section id="screen-map" class="screen screen-with-nav">
+      <header class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-icon-circle" onclick="navigateTo('screen-home')" aria-label="Volver">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <div>
+            <h2 class="h6 fw-bold mb-0">Mapa en Vivo 24/7</h2>
+            <p class="xsmall text-muted-custom mb-0">
+              <span class="dot-green me-1"></span>Solo locales abiertos ahora
+            </p>
+          </div>
+        </div>
+        <button class="btn-theme-toggle btn-sm-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars-fill theme-icon"></i>
+          <span class="theme-label d-none d-sm-inline">Noche</span>
+        </button>
+      </header>
+
+      <div class="input-group-custom mb-3">
+        <i class="bi bi-search"></i>
+        <input type="text" id="map-search" class="form-control-custom" placeholder="Buscar local o producto (ej. farmacia, café, hielo)..." oninput="renderMapAndList()">
+        <button type="button" class="btn-eye text-yellow" onclick="navigateTo('screen-ia')" title="Preguntar a Nocturna IA">
+          <i class="bi bi-stars"></i>
+        </button>
+      </div>
+
+      <div class="filter-scroll mb-3" role="tablist">
+        <button class="filter-chip active" data-cat="all" onclick="setMapFilter('all', this)">Todos</button>
+        <button class="filter-chip" data-cat="farmacia" onclick="setMapFilter('farmacia', this)">Farmacias</button>
+        <button class="filter-chip" data-cat="minimarket" onclick="setMapFilter('minimarket', this)">Minimarkets</button>
+        <button class="filter-chip" data-cat="comida" onclick="setMapFilter('comida', this)">Comida 24H</button>
+        <button class="filter-chip" data-cat="auxilio" onclick="setMapFilter('auxilio', this)">Auxilio y Grifos</button>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-lg-7">
+          <div class="map-wrapper">
+            <div id="live-map-canvas" class="map-canvas">
+              <div class="map-road road-h" style="top: 32%;"><span>Av. Principal</span></div>
+              <div class="map-road road-h" style="top: 72%;"><span>Av. Las Palmeras</span></div>
+              <div class="map-road road-v" style="left: 38%;"></div>
+              <div class="map-road road-v" style="left: 74%;"></div>
+
+              <div class="user-location" style="top: 52%; left: 48%;" title="Tu ubicación actual">
+                <span class="user-pulse"></span>
+                <span class="user-dot"></span>
+                <span class="user-label">Tú</span>
+              </div>
+
+              <div id="map-pins-layer"></div>
+            </div>
+
+            <div class="map-zoom-controls">
+              <button type="button" onclick="zoomMap(0.1)" aria-label="Acercar"><i class="bi bi-plus"></i></button>
+              <button type="button" onclick="zoomMap(-0.1)" aria-label="Alejar"><i class="bi bi-dash"></i></button>
+            </div>
+
+            <div id="route-banner" class="route-banner d-none">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="xsmall">
+                  <i class="bi bi-sign-turn-right-fill text-coral me-1"></i>
+                  <strong id="route-text">Ruta segura activa</strong>
+                </div>
+                <button type="button" class="btn-close-route" onclick="closeRouteBanner()">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div id="selected-store-card" class="store-card-featured mb-3"></div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="section-label">Resultados cercanos</span>
+            <span id="stores-count" class="xsmall text-muted-custom">0 locales</span>
+          </div>
+          <div id="stores-list" class="d-flex flex-column gap-2"></div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Navegación cliente">
+        <button class="nav-item" onclick="navigateTo('screen-home')">
+          <i class="bi bi-house-door"></i><span>Inicio</span>
+        </button>
+        <button class="nav-item active" onclick="openMapWithFilter('all')">
+          <i class="bi bi-map-fill"></i><span>Mapa</span>
+        </button>
+        <button class="nav-item nav-item-ia" onclick="navigateTo('screen-ia')">
+          <div class="nav-ia-circle"><i class="bi bi-stars"></i></div><span>IA</span>
+        </button>
+        <button class="nav-item" onclick="goToChatPage('Minimarket El Sol 24H', 'A 500 m • Ventanilla nocturna', 'cliente.html?view=map')">
+          <i class="bi bi-chat-dots"></i><span>Chats</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='index.html'">
+          <i class="bi bi-person"></i><span>Perfil</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ASISTENTE CON IA -->
+    <section id="screen-ia" class="screen screen-with-nav">
+      <header class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-icon-circle" onclick="navigateTo('screen-home')" aria-label="Volver">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <div class="ia-icon-sm"><i class="bi bi-stars"></i></div>
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h2 class="h6 fw-bold mb-0">Nocturna IA</h2>
+              <span class="badge-ia">24/7</span>
+            </div>
+            <p class="xsmall text-muted-custom mb-0">
+              <span class="dot-green me-1"></span>Conectada a 5 tiendas abiertas
+            </p>
+          </div>
+        </div>
+        <button class="btn-theme-toggle btn-sm-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars-fill theme-icon"></i>
+        </button>
+      </header>
+
+      <div class="chat-container">
+        <div id="ia-chat-box" class="chat-messages">
+          <div class="chat-bubble chat-bubble-ia">
+            Hola, soy <strong>Nocturna IA</strong>. Dime qué necesitas comprar a esta hora y reviso el stock en tiempo real de los locales abiertos cerca de ti.
+          </div>
+        </div>
+
+        <div class="quick-chips">
+          <button type="button" class="chip-suggest" onclick="sendIaPrompt('Necesito un cargador tipo C y café caliente cerca')">Cargador tipo C + café</button>
+          <button type="button" class="chip-suggest" onclick="sendIaPrompt('¿Qué farmacia 24 horas está más cerca?')">Farmacia cercana</button>
+          <button type="button" class="chip-suggest" onclick="sendIaPrompt('Busco hielo y agua sin gas de madrugada')">Hielo y agua</button>
+        </div>
+
+        <form class="chat-input-bar" onsubmit="handleIaSubmit(event)">
+          <input type="text" id="ia-input" class="form-control-custom" placeholder="Ej. Busco paracetamol o un cargador..." autocomplete="off" required>
+          <button type="submit" class="btn-send-ia" aria-label="Enviar consulta">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </form>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Navegación cliente">
+        <button class="nav-item" onclick="navigateTo('screen-home')">
+          <i class="bi bi-house-door"></i><span>Inicio</span>
+        </button>
+        <button class="nav-item" onclick="openMapWithFilter('all')">
+          <i class="bi bi-map"></i><span>Mapa</span>
+        </button>
+        <button class="nav-item nav-item-ia active" onclick="navigateTo('screen-ia')">
+          <div class="nav-ia-circle"><i class="bi bi-stars"></i></div><span>IA</span>
+        </button>
+        <button class="nav-item" onclick="goToChatPage('Minimarket El Sol 24H', 'A 500 m • Ventanilla nocturna', 'cliente.html?view=ia')">
+          <i class="bi bi-chat-dots"></i><span>Chats</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='index.html'">
+          <i class="bi bi-person"></i><span>Perfil</span>
+        </button>
+      </nav>
+    </section>
+
+  </main>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

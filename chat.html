@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiendas 24/7 — Mensajes y Chats</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/jpeg" href="Img/Logo.jpeg">
+</head>
+<body>
+
+  <main class="app-wrapper">
+
+    <!-- BANDEJA DE MENSAJES Y RESERVAS -->
+    <section id="screen-tienda-inbox" class="screen active screen-with-nav">
+      <header class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-icon-circle" onclick="window.location.href='tienda.html?view=dashboard'" aria-label="Volver">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h2 class="h6 fw-bold mb-0">Mensajes y Consultas</h2>
+              <span class="cat-pill pill-green">En vivo</span>
+            </div>
+            <p class="xsmall text-muted-custom mb-0">Clientes cercanos consultando stock</p>
+          </div>
+        </div>
+        <button class="btn-theme-toggle btn-sm-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars-fill theme-icon"></i>
+        </button>
+      </header>
+
+      <div class="filter-scroll mb-3">
+        <button class="filter-chip active" onclick="filterInbox('all', this)">Todos (4)</button>
+        <button class="filter-chip" onclick="filterInbox('unread', this)">Sin leer (2)</button>
+        <button class="filter-chip" onclick="filterInbox('reserved', this)">Pedidos separados (1)</button>
+      </div>
+
+      <div id="tienda-inbox-list" class="d-flex flex-column gap-3"></div>
+
+      <nav class="bottom-nav" aria-label="Navegación tienda">
+        <button class="nav-item" onclick="window.location.href='tienda.html?view=dashboard'">
+          <i class="bi bi-shop"></i><span>Inicio</span>
+        </button>
+        <button class="nav-item active" onclick="navigateTo('screen-tienda-inbox')">
+          <i class="bi bi-chat-dots-fill"></i><span>Chats</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='tienda.html?view=register'">
+          <i class="bi bi-sliders"></i><span>Mi Tienda</span>
+        </button>
+        <button class="nav-item" onclick="window.location.href='index.html'">
+          <i class="bi bi-box-arrow-left"></i><span>Salir</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- DETALLE DE CONVERSACIÓN -->
+    <section id="screen-tienda-chat" class="screen">
+      <header class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn-icon-circle" onclick="goBackFromChat()" aria-label="Volver">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h2 class="h6 fw-bold mb-0" id="chat-client-name">Josué M.</h2>
+              <span class="cat-pill pill-green">Cercano</span>
+            </div>
+            <p class="xsmall text-muted-custom mb-0" id="chat-client-distance">
+              <i class="bi bi-cursor-fill text-coral me-1"></i>A 350 m de tu local (aprox. 4 min)
+            </p>
+          </div>
+        </div>
+        <button class="btn-theme-toggle btn-sm-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars-fill theme-icon"></i>
+        </button>
+      </header>
+
+      <div class="chat-container">
+        <div id="tienda-chat-box" class="chat-messages"></div>
+
+        <div class="quick-chips">
+          <button type="button" class="chip-suggest" onclick="sendTiendaReply('Sí, tenemos stock disponible ahora mismo.')">
+            ⚡ Sí, tenemos stock
+          </button>
+          <button type="button" class="chip-suggest" onclick="sendTiendaReply('Aceptamos Yape, Plin y efectivo.')">
+            📱 Aceptamos Yape / Plin
+          </button>
+          <button type="button" class="chip-suggest" onclick="sendTiendaReply('Te lo separamos por 20 minutos en ventanilla.')">
+            🕒 Separado 20 min
+          </button>
+        </div>
+
+        <form class="chat-input-bar" onsubmit="handleTiendaChatSubmit(event)">
+          <input type="text" id="tienda-chat-input" class="form-control-custom" placeholder="Escribe una respuesta rápida..." autocomplete="off" required>
+          <button type="submit" class="btn-send-ia" aria-label="Enviar mensaje">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

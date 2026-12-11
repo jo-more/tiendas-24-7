@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiendas 24/7 — Inicio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/jpeg" href="Img/Logo.jpeg">
+</head>
+<body>
+
+  <main class="app-wrapper">
+
+    <!-- BIENVENIDA Y ELECCIÓN DE PERFIL -->
+    <section id="screen-welcome" class="screen active">
+      <div class="d-flex justify-content-end mb-3">
+        <button class="btn-theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars-fill theme-icon"></i>
+          <span class="theme-label">Noche</span>
+        </button>
+      </div>
+
+    <div class="welcome-header text-center mb-4">
+        <div class="brand-logo-box mx-auto mb-3">
+          <img src="Img/Logo.jpeg" alt="Tiendas 24/7" class="brand-logo-img">
+        </div>
+        <h1 class="visually-hidden">Tiendas 24/7</h1>
+        <p class="text-muted-custom small fw-semibold text-uppercase tracking-wide mb-3">
+          Tu guía segura y verificada
+        </p>
+        <span class="status-pill-green">
+          <span class="dot-green"></span> Locales abiertos con atención por ventanilla
+        </span>
+      </div>
+
+      <p class="section-label text-center mb-3">Selecciona cómo deseas ingresar</p>
+
+      <div class="row g-3 justify-content-center">
+        <!-- Tarjeta Cliente -->
+        <div class="col-12 col-md-6">
+          <button class="role-card role-card-client w-100 text-start" onclick="navigateTo('screen-login')">
+            <div class="d-flex align-items-start gap-3">
+              <div class="role-icon bg-coral-soft text-coral">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h2 class="h6 fw-bold mb-0">Busco una tienda abierta</h2>
+                  <i class="bi bi-arrow-right text-coral"></i>
+                </div>
+                <p class="small text-muted-custom mb-2">
+                  Encuentra farmacias, minimarkets y comida 24/7 cerca de ti.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="mini-tag tag-coral">Mapa en vivo</span>
+                  <span class="mini-tag">Chat de stock</span>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Tarjeta Tienda -->
+        <div class="col-12 col-md-6">
+          <button class="role-card role-card-partner w-100 text-start" onclick="window.location.href='tienda.html'">
+            <div class="d-flex align-items-start gap-3">
+              <div class="role-icon bg-navy-soft text-yellow">
+                <i class="bi bi-shop"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h2 class="h6 fw-bold mb-0">Tengo un negocio 24/7</h2>
+                  <i class="bi bi-arrow-right text-muted-custom"></i>
+                </div>
+                <p class="small text-muted-custom mb-2">
+                  Registra tu local con RUC y muestra tu disponibilidad en tiempo real.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="mini-tag tag-green"><i class="bi bi-patch-check-fill me-1"></i>RUC Verificado</span>
+                  <span class="mini-tag">Panel tienda</span>
+                </div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!--  ACCESO CLIENTE -->
+    <section id="screen-login" class="screen">
+      <div class="top-bar d-flex align-items-center justify-content-between mb-4">
+        <button class="btn-icon-circle" onclick="navigateTo('screen-welcome')" aria-label="Volver">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <div class="text-center">
+          <h2 class="h6 fw-bold mb-0">Acceso Cliente</h2>
+          <span class="xsmall text-muted-custom">Ingreso rápido y seguro</span>
+        </div>
+        <button class="btn-icon-circle" onclick="toggleTheme()" aria-label="Cambiar tema">
+          <i class="bi bi-moon-stars-fill theme-icon"></i>
+        </button>
+      </div>
+
+      <div class="auth-container mx-auto">
+        <div class="segmented-control mb-4">
+          <button id="tab-login" class="seg-btn active" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+          <button id="tab-register" class="seg-btn" onclick="switchAuthTab('register')">Crear Cuenta</button>
+        </div>
+
+        <form id="auth-form" onsubmit="handleClientLogin(event)">
+          <div id="register-name-group" class="mb-3 d-none">
+            <label for="input-name" class="form-label small fw-semibold">Nombre</label>
+            <div class="input-group-custom">
+              <i class="bi bi-person"></i>
+              <input type="text" id="input-name" class="form-control-custom" placeholder="Ej. Josué">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="input-email" class="form-label small fw-semibold">Correo electrónico o celular</label>
+            <div class="input-group-custom">
+              <i class="bi bi-envelope"></i>
+              <input type="text" id="input-email" class="form-control-custom" value="josue.cliente@gmail.com" required>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="input-password" class="form-label small fw-semibold mb-0">Contraseña</label>
+              <a href="#" class="xsmall text-coral text-decoration-none fw-medium" onclick="event.preventDefault()">¿Olvidaste tu clave?</a>
+            </div>
+            <div class="input-group-custom">
+              <i class="bi bi-lock"></i>
+              <input type="password" id="input-password" class="form-control-custom" value="12345678" required>
+              <button type="button" class="btn-eye" onclick="togglePassword()" aria-label="Mostrar contraseña">
+                <i id="eye-icon" class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-auth-submit" class="btn-coral w-100 mb-3">
+            Iniciar Sesión
+          </button>
+        </form>
+
+        <div class="divider-text mb-3"><span>o continúa con</span></div>
+
+        <div class="row g-2 mb-4">
+          <div class="col-6">
+            <button type="button" class="btn-outline-custom w-100" onclick="enterAsUser('Josué')">
+              <i class="bi bi-google me-2"></i>Google
+            </button>
+          </div>
+          <div class="col-6">
+            <button type="button" class="btn-outline-custom w-100" onclick="enterAsUser('Josué')">
+              <i class="bi bi-apple me-2"></i>Apple ID
+            </button>
+          </div>
+        </div>
+
+        <div class="benefit-box mb-3">
+          <p class="xsmall fw-bold text-uppercase text-muted-custom mb-2">¿Por qué conviene registrarse?</p>
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="benefit-col">
+                <span class="xsmall fw-bold d-block mb-1"><i class="bi bi-eye me-1"></i>Invitado</span>
+                <ul class="list-unstyled xsmall text-muted-custom mb-0">
+                  <li>• Mapa 24/7 en vivo</li>
+                  <li>• Rutas seguras</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="benefit-col benefit-col-highlight">
+                <span class="xsmall fw-bold text-green d-block mb-1"><i class="bi bi-check-circle me-1"></i>Registrado</span>
+                <ul class="list-unstyled xsmall mb-0">
+                  <li>• Chat con tiendas</li>
+                  <li>• Nocturna IA 24/7</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-guest w-100" onclick="enterAsGuest()">
+          Continuar como Invitado por ahora <i class="bi bi-chevron-right ms-1"></i>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
